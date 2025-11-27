@@ -1,23 +1,31 @@
 <?php
-// Theme basic setup
+
 function wind_tailwind_setup() {
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');
+
+    register_nav_menus([
+        'primary' => __('Primary Menu', 'wind-tailwind'),
+    ]);
 }
 add_action('after_setup_theme', 'wind_tailwind_setup');
 
-// React (wp-element) + app.js enqueue
-function wind_tailwind_scripts() {
-    // WordPress ka built-in React/element load karo
-    wp_enqueue_script('wp-element');
+function wind_tailwind_assets() {
+    // Main stylesheet (for future custom CSS, abhi almost empty)
+    wp_enqueue_style(
+        'wind-tailwind-style',
+        get_stylesheet_uri(),
+        [],
+        wp_get_theme()->get('Version')
+    );
 
-    // Apna React app JS
+    // Vanilla JS file (no jQuery)
     wp_enqueue_script(
-        'wind-react-app',
-        get_template_directory_uri() . '/assets/js/app.js',
-        ['wp-element'],
+        'wind-tailwind-main',
+        get_template_directory_uri() . '/assets/js/main.js',
+        [],
         wp_get_theme()->get('Version'),
         true
     );
 }
-add_action('wp_enqueue_scripts', 'wind_tailwind_scripts');
+add_action('wp_enqueue_scripts', 'wind_tailwind_assets');

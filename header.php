@@ -12,46 +12,50 @@
 
 <body <?php body_class('bg-gray-100'); ?>>
 
-<!-- ======================== -->
-<!-- HEADER NAVBAR -->
-<!-- ======================== -->
 <header class="bg-white shadow sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-
-        <!-- Logo -->
-        <a href="<?php echo home_url(); ?>" class="text-2xl font-bold text-gray-800">
-            Wind Hotel
+        <!-- Logo / Site Title -->
+        <a href="<?php echo esc_url(home_url('/')); ?>" class="text-2xl font-extrabold tracking-tight text-gray-900">
+            <?php bloginfo('name'); ?>
         </a>
 
         <!-- Desktop Menu -->
-        <nav class="hidden md:flex space-x-8 text-gray-700 font-medium">
-            <a href="<?php echo home_url(); ?>" class="hover:text-blue-600">Home</a>
-            <a href="#" class="hover:text-blue-600">About</a>
-            <a href="#" class="hover:text-blue-600">Services</a>
-            <a href="#" class="hover:text-blue-600">Portfolio</a>
-            <a href="#" class="hover:text-blue-600">Contact</a>
+        <nav class="hidden md:flex space-x-8 text-sm font-medium text-gray-700">
+            <a href="<?php echo esc_url(home_url('/')); ?>" class="hover:text-blue-600">Home</a>
+            <a href="<?php echo esc_url(home_url('/about')); ?>" class="hover:text-blue-600">About</a>
+            <a href="<?php echo esc_url(home_url('/rooms-and-suites')); ?>" class="hover:text-blue-600">Rooms & Suites</a>
+            <a href="<?php echo esc_url(home_url('/meetings-events')); ?>" class="hover:text-blue-600">Meetings & Conferences</a>
+            <a href="<?php echo esc_url(home_url('/gallery')); ?>" class="hover:text-blue-600">Gallery</a>
+            <a href="<?php echo esc_url(home_url('/contact')); ?>" class="hover:text-blue-600">Contact</a>
         </nav>
 
-        <!-- Mobile Menu Button -->
-        <button id="mobileBtn" class="md:hidden text-3xl text-gray-800">
-            ☰
-        </button>
+        <!-- CTA + Mobile button -->
+        <div class="flex items-center gap-3">
+            <a href="<?php echo esc_url(home_url('/book-now')); ?>"
+               class="hidden md:inline-block px-4 py-2 rounded-full bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700">
+                Book Now
+            </a>
+
+            <button id="mobileMenuBtn" class="md:hidden text-3xl text-gray-800" aria-label="Toggle menu">
+                ☰
+            </button>
+        </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu" class="hidden md:hidden bg-white shadow-lg px-6 py-4 space-y-3 text-gray-700 font-medium">
-        <a href="<?php echo home_url(); ?>" class="block hover:text-blue-600">Home</a>
-        <a href="#" class="block hover:text-blue-600">About</a>
-        <a href="#" class="block hover:text-blue-600">Services</a>
-        <a href="#" class="block hover:text-blue-600">Portfolio</a>
-        <a href="#" class="block hover:text-blue-600">Contact</a>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu"
+         class="hidden md:hidden bg-white border-t border-gray-200 shadow-lg px-4 pb-4 space-y-2 text-gray-700 text-sm font-medium">
+        <a href="<?php echo esc_url(home_url('/')); ?>" class="block py-1 hover:text-blue-600">Home</a>
+        <a href="<?php echo esc_url(home_url('/about')); ?>" class="block py-1 hover:text-blue-600">About</a>
+        <a href="<?php echo esc_url(home_url('/rooms-and-suites')); ?>" class="block py-1 hover:text-blue-600">Rooms & Suites</a>
+        <a href="<?php echo esc_url(home_url('/meetings-events')); ?>" class="block py-1 hover:text-blue-600">Meetings & Conferences</a>
+        <a href="<?php echo esc_url(home_url('/gallery')); ?>" class="block py-1 hover:text-blue-600">Gallery</a>
+        <a href="<?php echo esc_url(home_url('/contact')); ?>" class="block py-1 hover:text-blue-600">Contact</a>
+        <a href="<?php echo esc_url(home_url('/book-now')); ?>"
+           class="block py-2 mt-2 text-center rounded-full bg-blue-600 text-white hover:bg-blue-700">
+            Book Now
+        </a>
     </div>
-
-    <script>
-        document.getElementById("mobileBtn").addEventListener("click", () => {
-            document.getElementById("mobileMenu").classList.toggle("hidden");
-        });
-    </script>
 </header>
 
-<main>
+<main class="min-h-screen">
